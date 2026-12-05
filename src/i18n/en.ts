@@ -25,12 +25,12 @@ export const en: Content = {
   },
   pages: {
     rooms: { title: 'Rooms', lead: 'In 2022 we renovated the whole building and turned seven guest rooms into four larger ones.' },
-    cuisine: { title: 'Dining', lead: 'The chef’s choice Italian full-course dinner, served one dish at a time.' },
+    cuisine: { title: 'Dining', lead: 'The chef’s choice Italian full-course dinner.' },
     facilities: {
       title: 'Facilities',
       lead: 'Our dining room and baths, and what to enjoy around Abashiri each season.',
     },
-    plans: { title: 'Plans', lead: 'Choose a plan and book it directly.' },
+    plans: { title: 'Plans', lead: '' },
     access: { title: 'Access', lead: '15 minutes by car from Memanbetsu Airport, 8 minutes by car from JR Abashiri Station.' },
     sightseeing: { title: 'Sightseeing', lead: 'Places to visit around Abashiri and the Okhotsk coast, and travel times from nearby cities.' },
     guide: { title: 'Information & FAQ', lead: 'Check-in and check-out, payment, cancellation, children and more.' },
@@ -43,62 +43,32 @@ export const en: Content = {
     more: 'Learn more',
   },
   home: {
-    title: ['On a hill above Lake Abashiri,', 'a small Italian inn.'],
+    title: ['On a hill above Lake Abashiri,', 'an inn proud of its Italian cuisine.'],
     lead: 'A small pension surrounded by trees, on a hill with a view of Lake Abashiri.',
     introHeading: 'An Italian inn run by a couple',
-    cards: {
-      rooms: 'Twin and triple Western-style rooms',
-      cuisine: 'Italian full-course dinner',
-      facilities: 'Dining room, baths and seasonal fun',
-      sightseeing: 'Places to visit around Abashiri',
-      access: 'Getting here by car, plane or train',
-      guide: 'Check-in, payment and cancellation',
-    },
+    cardsHeading: 'Discover Wani no Ie',
   },
   about: {
     concept: {
       body: [
-        'Wani no Ie is a small pension run by a couple on a hill north of Lake Abashiri since 1983. We serve an Italian full-course dinner one dish at a time, with homemade bread and fresh pasta made from Hokkaido flour, local seafood and vegetables from nearby farms.',
+        'Wani no Ie is a small pension run by a couple on a hill north of Lake Abashiri since 1983. We serve an Italian full-course dinner with homemade bread and fresh pasta made from Hokkaido flour, local seafood and vegetables from nearby farms. In 2022 we renovated the whole building and turned seven guest rooms into four larger ones.',
       ],
     },
-    story: {
-      episodes: [
-        {
-          kind: 'craft',
-          label: 'What we care about',
-          title: 'Bread and pasta from Hokkaido wheat',
-          body: [
-            'Our bread, handmade fresh pasta and lasagna are made with Hokkaido flour (Haruyokoi). Most of our vegetables come from local farmers’ stands, and our seafood is local.',
-          ],
-        },
-        {
-          kind: 'land',
-          label: 'This place',
-          title: 'Seasons on the hill by Lake Abashiri',
-          body: [
-            'Outside the dining-room windows, flocks of long-tailed tits visit in winter and Ezo squirrels in autumn. From late January to early March, you can usually see the drift ice on the Sea of Okhotsk.',
-          ],
-        },
-        {
-          kind: 'future',
-          label: 'Looking ahead',
-          title: 'Take your time on the hill above the lake',
-          body: [
-            'In 2022 we renovated the whole building and turned seven guest rooms into four larger ones. On our quiet hill overlooking Lake Abashiri, enjoy an Italian full-course dinner made by the two of us, and your time in Abashiri. We hope to make your stay one you will want to come back to.',
-          ],
-        },
-      ],
-    },
+    story: { episodes: [] },
     local: {
       heading: 'By Lake Abashiri',
-      lead: 'A quiet spot surrounded by trees, on a hill north of Lake Abashiri.',
+      lead: 'We are located in a quiet spot surrounded by trees, on a hill north of Lake Abashiri.',
       items: [
         { title: 'Lake view', text: 'Lake Abashiri and the Yobito Peninsula lie beyond the trees, with beautiful sunsets.' },
         {
           title: 'Forest wildlife',
-          text: 'Flocks of long-tailed tits (shima-enaga) can sometimes be seen from the dining room. Ezo squirrels visit in autumn.',
+          text: 'Outside the dining-room windows, flocks of long-tailed tits (shima-enaga) visit in winter and Ezo squirrels in autumn.',
         },
         { title: 'Starry skies', text: 'With few lights around, the stars are clear at night.' },
+        {
+          title: 'Drift ice on the Sea of Okhotsk',
+          text: 'From late January to early March, you can usually see the drift ice on the Sea of Okhotsk.',
+        },
       ],
     },
   },
@@ -140,12 +110,18 @@ export const en: Content = {
     },
   },
   cuisine: {
+    craft: {
+      heading: 'Bread and pasta from Hokkaido wheat',
+      body: [
+        'Our bread, handmade fresh pasta and lasagna are made with Hokkaido flour (Haruyokoi). Most of our vegetables come from local farmers’ stands, and our seafood is local.',
+      ],
+    },
     meals: [
       {
         name: 'Dinner',
         style: 'In the 1st-floor dining room',
         time: '18:20–20:00',
-        text: 'The chef’s choice Italian full course: antipasto, lasagna, handmade fresh pasta, fish, meat, dolce, coffee and bread, served one dish at a time. Dinner starts at the same time for all guests.',
+        text: 'The chef’s choice Italian full course: antipasto, lasagna, handmade fresh pasta, fish, meat, dolce, coffee and bread. Dinner starts at the same time for all guests.',
       },
       {
         name: 'Breakfast',

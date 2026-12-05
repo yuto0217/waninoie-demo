@@ -123,6 +123,16 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
   const c = contents[lang].cuisine
   return (
     <StayPage lang={lang} page="cuisine" kicker="DINING" image={P.dining}>
+      {/* お料理のこだわり（食材） */}
+      {c.craft.body.some((p) => p.trim()) && (
+        <Block kicker="INGREDIENTS" title={c.craft.heading} narrow>
+          <div className="space-y-4 text-sm leading-loose md:text-base">
+            {c.craft.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Block>
+      )}
       <Block>
         <div className="grid gap-6 md:grid-cols-2">
           {c.meals.map((meal, i) => (

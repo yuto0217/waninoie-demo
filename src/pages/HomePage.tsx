@@ -23,8 +23,8 @@ const cards: { page: SitePage; image: string; position?: string }[] = [
 /** WELCOME の写真（1枚だけ。宿の物語の横にも止めておく） */
 const welcomePhoto = P.dining
 
-/** 土地の魅力（LOCAL）の写真（文章の並び順：網走湖の眺め・木々に囲まれた丘・星空） */
-const localPhotos = [P.pond, P.lawn, P.stars]
+/** 土地の魅力（LOCAL）の写真（文章の並び順：網走湖の眺め・木々に囲まれた丘・星空）。流氷の写真はまだないので、4つ目は文章だけ */
+const localPhotos: (string | undefined)[] = [P.pond, P.lawn, P.stars]
 
 /**
  * トップページ：大きな写真で宿の雰囲気を伝える（予約はヘッダー・スマホ下部のボタンから）。
@@ -63,14 +63,16 @@ export function HomePage({ lang }: { lang: LangCode }) {
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-ink/20 md:bg-linear-to-r md:from-ink/80 md:via-ink/30 md:to-transparent" />
         <div className="on-dark mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
           <p className="kicker">PENSION WANI NO IE</p>
-          <h1 className="mt-4 font-serif text-[min(2.1rem,7vw)] leading-snug font-medium tracking-[0.12em] md:text-6xl md:leading-[1.45]">
+          <h1 className="mt-4 font-serif text-[min(2.1rem,6.3vw)] leading-snug font-medium tracking-[0.12em] md:text-6xl md:leading-[1.45]">
             {t.home.title.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:text-base">{t.home.lead}</p>
+          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 [word-break:auto-phrase] md:max-w-xl md:text-base">
+            {t.home.lead}
+          </p>
         </div>
       </section>
 
@@ -83,18 +85,21 @@ export function HomePage({ lang }: { lang: LangCode }) {
           <Reveal>
             <Heading kicker="WELCOME" title={t.home.introHeading} />
           </Reveal>
-          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
-            <div className="-mx-5 md:sticky md:top-32 md:col-span-5 md:mx-0 md:self-start">
+          {/* 宿の物語がないときは、写真を横長にして紹介文と上下の中央をそろえる */}
+          <div className={`mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-14 ${stories.length === 0 ? 'md:items-center' : ''}`}>
+            <div
+              className={`-mx-5 md:col-span-5 md:mx-0 ${stories.length > 0 ? 'md:sticky md:top-32 md:self-start' : ''}`}
+            >
               <Reveal>
                 <img
                   src={welcomePhoto}
                   alt=""
                   loading="lazy"
-                  className="aspect-[4/3] w-full rounded-sm object-cover md:aspect-[4/5]"
+                  className={`aspect-[4/3] w-full rounded-sm object-cover ${stories.length > 0 ? 'md:aspect-[4/5]' : ''}`}
                 />
               </Reveal>
             </div>
-            <div className="md:col-span-7 md:pt-4">
+            <div className={`md:col-span-7 ${stories.length > 0 ? 'md:pt-4' : ''}`}>
               <Reveal className="space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
                 {a.concept.body.map((p) => (
                   <p key={p}>{p}</p>
@@ -151,12 +156,21 @@ export function HomePage({ lang }: { lang: LangCode }) {
           <Reveal>
             <Heading kicker="LOCAL" title={a.local.heading} lead={a.local.lead} />
           </Reveal>
-          <ul className="mt-12 grid gap-5 md:mt-16 md:grid-cols-3">
+          <ul
+            className={`mt-12 grid gap-5 md:mt-16 ${a.local.items.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}
+          >
             {a.local.items.map((item, i) => (
-              <li key={item.title} className={i === 1 ? 'md:translate-y-10' : ''}>
+              <li
+                key={item.title}
+                className={a.local.items.length === 4 ? (i % 2 === 1 ? 'lg:translate-y-10' : '') : i === 1 ? 'md:translate-y-10' : ''}
+              >
                 <Reveal>
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-sm shadow-lg">
-                    <img src={localPhotos[i % 3]} alt="" loading="lazy" className="size-full object-cover" />
+                  <div
+                    className={`relative overflow-hidden rounded-sm bg-ink shadow-lg ${localPhotos[i] ? 'aspect-[4/5]' : 'min-h-44 sm:aspect-[4/5]'}`}
+                  >
+                    {localPhotos[i] && (
+                      <img src={localPhotos[i]} alt="" loading="lazy" className="size-full object-cover" />
+                    )}
                     <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/15 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-6 text-ink-foreground">
                       <h3 className="font-serif text-xl">{item.title}</h3>
@@ -173,7 +187,10 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* 各ページへの入口 */}
       <section className="relative isolate overflow-hidden px-5 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal>
+            <Heading kicker="EXPLORE" title={t.home.cardsHeading} />
+          </Reveal>
+          <ul className="mt-12 grid gap-5 md:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((card, i) => (
               <li key={card.page} className={i % 3 === 1 ? 'lg:translate-y-8' : ''}>
                 <Link
@@ -190,7 +207,6 @@ export function HomePage({ lang }: { lang: LangCode }) {
                   <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-ink-foreground">
                     <p className="font-serif text-xl">{t.nav[card.page]}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-foreground/85">{t.home.cards[card.page]}</p>
                     <span className="mt-3 inline-flex items-center gap-1 text-xs text-ink-foreground">
                       {t.ui.more}
                       <Icon name="arrowRight" className="size-3.5 transition group-hover:translate-x-1" />

@@ -57,8 +57,8 @@ export interface Content {
     title: string[]
     lead: string
     introHeading: string
-    /** 各ページへの入口のカードの説明 */
-    cards: Partial<Record<SitePage, string>>
+    /** 各ページへの入口のカードの区切りの見出し */
+    cardsHeading: string
   }
   /** トップページの WELCOME（宿のコンセプトと宿の物語を1つの区切りに）と、そのすぐ後の土地の魅力（LOCAL） */
   about: {
@@ -93,6 +93,8 @@ export interface Content {
     amenities: { heading: string; items: string[] }
   }
   cuisine: {
+    /** お料理のこだわり（ページの最初に出す。body が空なら出さない） */
+    craft: { heading: string; body: string[] }
     /** time が空欄なら時間は表示しない */
     meals: { name: string; style: string; time: string; text: string }[]
     menu: { heading: string; note: string; items: string[] }
