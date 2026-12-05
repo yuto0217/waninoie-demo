@@ -153,7 +153,7 @@ function ReserveBlock({ lang }: { lang: LangCode }) {
   return (
     <section
       id="reserve"
-      className="relative scroll-mt-20 bg-primary px-5 pt-20 pb-8 text-primary-foreground md:pt-24 md:pb-12"
+      className="relative scroll-mt-32 bg-primary px-5 pt-20 pb-8 text-primary-foreground md:pt-24 md:pb-12"
     >
       <Reveal className="mx-auto max-w-3xl text-center">
         <Heading kicker="RESERVATION" title={t.reserve.heading} lead={t.reserve.lead} tone="dark" />

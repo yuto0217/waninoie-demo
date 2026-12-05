@@ -17,7 +17,7 @@ export function NewsSection({ lang }: { lang: LangCode }) {
   if (!data || data.length === 0) return null
 
   return (
-    <section id="news" className="scroll-mt-20 px-5 pt-20 pb-4 md:pt-24 md:pb-8">
+    <section id="news" className="scroll-mt-32 px-5 pt-20 pb-4 md:pt-24 md:pb-8">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <Heading kicker="NEWS" title={t.news.heading} />
@@ -97,7 +97,7 @@ export function NewsPage({ lang }: { lang: LangCode }) {
               <article
                 key={item.id}
                 id={`news-${item.id}`}
-                className="scroll-mt-24 overflow-hidden rounded-sm border bg-card shadow-md"
+                className="scroll-mt-32 overflow-hidden rounded-sm border bg-card shadow-md"
               >
                 <NewsImage item={item} className="aspect-[16/9]" />
                 <div className="p-6 md:p-8">

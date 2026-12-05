@@ -128,3 +128,11 @@
     transition: none;
   }
 }
+
+/* 横スクロールのタブ：スクロールバーを見せない（指やトラックパッドで動かせる） */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

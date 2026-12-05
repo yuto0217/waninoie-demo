@@ -38,13 +38,9 @@ export const en: Content = {
   },
   ui: {
     menu: 'Menu',
-    language: 'Language',
-    menuOpen: 'Open menu',
-    menuClose: 'Close menu',
     skip: 'Skip to content',
     reserveCta: 'Check availability',
     more: 'Learn more',
-    allPages: 'All pages',
   },
   home: {
     title: ['On a hill above Lake Abashiri,', 'a small Italian inn.'],
@@ -63,14 +59,36 @@ export const en: Content = {
     concept: {
       body: [
         'Wani no Ie is a small pension run by a couple on a hill north of Lake Abashiri since 1983. We serve an Italian full-course dinner one dish at a time, with homemade bread and fresh pasta made from Hokkaido flour, local seafood and vegetables from nearby farms.',
-        'We hope to make your stay one you will want to come back to.',
       ],
     },
-    history: {
-      heading: 'Our story',
-      items: [
-        { year: '1983', text: 'Opened on a hill in Yobito overlooking Lake Abashiri' },
-        { year: '2022', text: 'Renovated the whole building and turned seven guest rooms into four larger ones' },
+    story: {
+      heading: 'The story of Wani no Ie',
+      lead: 'More than 40 years since we opened in 1983 on a hill north of Lake Abashiri. Here is our story so far, and what lies ahead.',
+      episodes: [
+        {
+          kind: 'craft',
+          label: 'What we care about',
+          title: 'Bread and pasta from Hokkaido wheat',
+          body: [
+            'Our bread, handmade fresh pasta and lasagna are made with Hokkaido flour (Haruyokoi). Most of our vegetables come from local farmers’ stands, and our seafood is local.',
+          ],
+        },
+        {
+          kind: 'land',
+          label: 'This place',
+          title: 'Seasons on the hill by Lake Abashiri',
+          body: [
+            'Outside the dining-room windows, flocks of long-tailed tits visit in winter and Ezo squirrels in autumn. From late January to early March, you can usually see the drift ice on the Sea of Okhotsk.',
+          ],
+        },
+        {
+          kind: 'future',
+          label: 'Looking ahead',
+          title: 'Take your time on the hill above the lake',
+          body: [
+            'In 2022 we renovated the whole building and turned seven guest rooms into four larger ones. On our quiet hill overlooking Lake Abashiri, enjoy an Italian full-course dinner made by the two of us, and your time in Abashiri. We hope to make your stay one you will want to come back to.',
+          ],
+        },
       ],
     },
     local: {
