@@ -5,6 +5,7 @@
  */
 import breakfast from './breakfast.webp'
 import dining from './dining.webp'
+import driftice from './driftice.webp'
 import entrance from './entrance.webp'
 import hero from './hero.webp'
 import lawn from './lawn.webp'
@@ -35,4 +36,6 @@ export const photos = {
   pond,
   /** 星空 */
   stars,
+  /** オホーツク海の流氷（Figma の画像生成で作った、わにの家用のイメージ写真） */
+  driftice,
 }

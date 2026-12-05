@@ -23,8 +23,8 @@ const cards: { page: SitePage; image: string; position?: string }[] = [
 /** WELCOME の写真（1枚だけ。宿の物語の横にも止めておく） */
 const welcomePhoto = P.dining
 
-/** 土地の魅力（LOCAL）の写真（文章の並び順：網走湖の眺め・木々に囲まれた丘・星空）。流氷の写真はまだないので、4つ目は文章だけ */
-const localPhotos: (string | undefined)[] = [P.pond, P.lawn, P.stars]
+/** 土地の魅力（LOCAL）の写真（文章の並び順：網走湖の眺め・森の生きもの・星空・流氷）。写真がない項目は文章だけのカードになる */
+const localPhotos: (string | undefined)[] = [P.pond, P.lawn, P.stars, P.driftice]
 
 /**
  * トップページ：大きな写真で宿の雰囲気を伝える（予約はヘッダー・スマホ下部のボタンから）。
