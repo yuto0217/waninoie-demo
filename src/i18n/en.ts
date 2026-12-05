@@ -62,8 +62,6 @@ export const en: Content = {
       ],
     },
     story: {
-      heading: 'The story of Wani no Ie',
-      lead: 'More than 40 years since we opened in 1983 on a hill north of Lake Abashiri. Here is our story so far, and what lies ahead.',
       episodes: [
         {
           kind: 'craft',
