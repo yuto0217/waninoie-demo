@@ -43,7 +43,7 @@ export const en: Content = {
     more: 'Learn more',
   },
   home: {
-    title: ['On a hill above Lake Abashiri,', 'an inn proud of its Italian cuisine.'],
+    title: ['On a hill above Lake Abashiri,', 'an inn proud of its Italian cuisine'],
     lead: 'A small pension surrounded by trees, on a hill with a view of Lake Abashiri.',
     introHeading: 'An Italian inn run by a couple',
     cardsHeading: 'Discover Wani no Ie',
@@ -51,7 +51,7 @@ export const en: Content = {
   about: {
     concept: {
       body: [
-        'Wani no Ie is a small pension run by a couple on a hill north of Lake Abashiri since 1983. We serve an Italian full-course dinner with homemade bread and fresh pasta made from Hokkaido flour, local seafood and vegetables from nearby farms. In 2022 we renovated the whole building and turned seven guest rooms into four larger ones.',
+        'Wani no Ie is a small pension run by a couple on a hill north of Lake Abashiri since 1983. We serve an Italian full-course dinner with homemade bread and fresh pasta made from Hokkaido flour, local seafood and vegetables from nearby farms. In 2022 we renovated the whole building.',
       ],
     },
     story: { episodes: [] },
