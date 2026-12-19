@@ -6,8 +6,7 @@
 
 /**
  * 客室の種類。inventory はその種類の部屋数
- * わにの家は2階に4室（ツイン3室・トリプル1室、定員9名。公式・じゃらん）。
- * 予約は2名以上（公式）。4名以上の1室は不可。乳幼児・小学生は泊まれない（中学生以上）
+ * わにの家は洋室4室（ツイン3室・トリプル1室。公式サイト）。ご予約は2名様から
  */
 export const roomTypes = {
   twin: { inventory: 3, minGuests: 2, maxGuests: 2 },
@@ -17,6 +16,12 @@ export type RoomType = keyof typeof roomTypes
 
 export const isRoomType = (v: unknown): v is RoomType => typeof v === 'string' && v in roomTypes
 
+/** 管理画面に出す部屋の種類の名前 */
+export const roomLabels: Record<RoomType, string> = { twin: 'ツイン', triple: 'トリプル' }
+
+/** プランに部屋の種類がないときなどに使う、最初の部屋の種類 */
+export const defaultRoomType = Object.keys(roomTypes)[0] as RoomType
+
 /** 一度に予約できる最大の泊数 */
 export const maxNights = 7
 /** 何日先まで予約できるか（今日から数えて） */
@@ -24,8 +29,8 @@ export const bookableDays = 180
 /** 残り部屋数がこの数以下なら「残りわずか」 */
 export const fewRoomsThreshold = 1
 /** 到着予定時刻の選択肢 */
-// チェックインは 16:00〜18:00（18:00までの到着は厳守。夕食が18:20に一斉に始まるため。公式）
-export const arrivalTimes = ['16:00', '16:30', '17:00', '17:30', '18:00']
+// 到着予定時刻の選択肢（最終の時刻は公開情報にないため仮）
+export const arrivalTimes = ['16:00', '17:00', '18:00']
 
 /** 合計金額（price は 1名1泊あたりの料金） */
 export function totalPrice(price: number, guests: number, nights: number) {

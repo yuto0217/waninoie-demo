@@ -36,15 +36,14 @@ const statements = [
     active INTEGER NOT NULL DEFAULT 1,
     updated_at TEXT
   )`,
-  // 最初から入れておくプラン（公式サイトのトップの「1泊2食付 14,800円〜」。プランのページは 13,200円〜 で食い違うため宿に確認する）
-  // すでにあれば何もしない。宿の方が変えた内容は上書きしない
+  // 最初から入れておくプラン（公式サイトのプランの「13,200円〜」（大人1名）。税込。すでにあれば何もしない。宿の方が変えた内容は上書きしない）
   `INSERT OR IGNORE INTO plans (id, room_type, price, name_ja, name_en, desc_ja, desc_en, sort_order) VALUES
-    ('dinner-twin', 'twin', 14800, '1泊2食付き（ツイン）', 'Dinner and breakfast (twin room)',
-      'シェフおまかせのイタリア料理のフルコースと朝食付きのプランです。2名で1室をご利用の場合の大人1名の料金です（宿泊税込み）。',
-      'Includes the chef’s Italian full-course dinner and breakfast. The price is per adult for two guests sharing a room (accommodation tax included).', 10),
-    ('dinner-triple', 'triple', 14800, '1泊2食付き（トリプル）', 'Dinner and breakfast (triple room)',
-      'シェフおまかせのイタリア料理のフルコースと朝食付きのプランです。2〜3名で1室をご利用の場合の大人1名の料金です（宿泊税込み）。',
-      'Includes the chef’s Italian full-course dinner and breakfast. The price is per adult for two or three guests sharing a room (accommodation tax included).', 20)`,
+    ('dinner', 'twin', 13200, 'イタリア料理のフルコース 1泊2食付き', 'Italian full-course dinner and breakfast',
+      'シェフおまかせのイタリア料理のフルコースのご夕食と、ご朝食付きのプランです。料金は大人1名の料金（税込・宿泊税込み）で、時期によって変わります。',
+      'The chef''s Italian full-course dinner, and breakfast. The price is per adult (tax and accommodation tax included) and varies by season.', 10),
+    ('dinner-triple', 'triple', 13200, '【トリプル】イタリア料理のフルコース 1泊2食付き', 'Triple room: Italian full-course dinner and breakfast',
+      'ベッドが3台のお部屋のプランです。料金は大人1名の料金（税込・宿泊税込み）で、時期によって変わります。',
+      'A room with three beds. The price is per adult (tax and accommodation tax included) and varies by season.', 20)`,
 
   // お知らせ（写真は下の images テーブルに保存し、image_key にそのキーを入れる）
   `CREATE TABLE IF NOT EXISTS news (

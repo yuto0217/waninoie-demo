@@ -5,76 +5,81 @@ import type { RoomType } from '../booking/rules'
  * 宿泊プラン・料金・お知らせは宿の方が管理画面で変えるので、ここにはない（データベースにある）。
  */
 
-/** 宿のサイトのページ（トップと予約ページ以外）。並び順がメニューの順 */
-export const sitePages = [
-  'rooms',
-  'cuisine',
-  'facilities',
-  'plans',
-  'access',
-  'sightseeing',
-  'guide',
-  'news',
-] as const
-export type SitePage = (typeof sitePages)[number]
-
-type Item = { label: string; value: string }
+/**
+ * 宿のサイトに置けるページ（トップと予約ページ以外）。里山十帖のサイトの構成を参考にしている（マ・メゾンC案、2026年12月15日）
+ *   story コンセプト（宿の物語）／cuisine お食事／onsen 温泉（温泉や特色のあるお風呂がある宿だけ）／rooms 客室／plans 宿泊プラン／
+ *   facilities 館内／sightseeing 周辺を楽しむ／guide ご予約の前に／access 交通／faq よくある質問
+ *   news 日々の便り（お知らせ）は、タブには出さず、どのページの下の帯・トップのカード・フッターから開く
+ */
+export type SitePage =
+  | 'cuisine'
+  | 'rooms'
+  | 'plans'
+  | 'facilities'
+  | 'onsen'
+  | 'sightseeing'
+  | 'guide'
+  | 'access'
+  | 'faq'
+  | 'story'
+  | 'news'
 
 /**
- * 宿の物語（トップの WELCOME の中）のエピソードの種類。並び順はこの順で、最後は必ず「これからの思い」。
- * origin：始めたきっかけ（なぜこの場所で、なぜ宿を始めたのか）
- * early：開業当時の苦労（少しだけ。長い苦労話・愚痴にしない）
- * guests：お客様との思い出（何度も来てくださる方の話など）
- * craft：こだわりが生まれた理由（今の魅力とつながる話）
- * land：土地への思い（まわりの自然・季節・地元の人とのつながり）
- * future：これからの思い（どんな時間を過ごしてほしいか。予約の後押しになるよう最後に置く）
+ * タブに出すページ。並び順がタブの順（里山十帖の順にならい、一番左にコンセプトを置く。Yuto の指示、2026年12月15日）。
+ * 温泉の宿は 'cuisine'（お食事）の次に 'onsen' を入れ、Content の onsen を書き、写真の bath1・bath2 を入れる（Yuto の指示、2026年12月15日）
  */
-export const storyKinds = ['origin', 'early', 'guests', 'craft', 'land', 'future'] as const
-export type StoryKind = (typeof storyKinds)[number]
+export const sitePages: readonly SitePage[] = [
+  'story',
+  'cuisine',
+  'rooms',
+  'plans',
+  'facilities',
+  'sightseeing',
+  'guide',
+  'access',
+  'faq',
+]
+
+/** タブの外のページ（トップのカード・フッターから開く） */
+export const extraPages: readonly SitePage[] = ['news']
+
+type Item = { label: string; value: string }
 
 export interface Content {
   meta: { title: string; description: string }
   /** 画面の一番上に出す「見本サイトです」の表示 */
   demo: { notice: string }
-  /** 宿の名前（ロゴ・フッター） */
+  /** 宿の名前（ヘッダー・フッター） */
   innName: string
-  /** ヘッダーのロゴ。宿名が長くスマホで1行に収まらないときに、小さな1行目（sub）と宿名（main）に分ける */
-  logo?: { sub: string; main: string }
-  /** ヘッダーの宿名の横に出す地名の英字（広い画面だけ） */
+  /** 宿名の下とトップの写真に小さく出す地名の英字（例：HARA · YATSUGATAKE） */
   area: string
-  /** メニューに出す各ページの名前 */
+  /** タブ・フッターに出す各ページの名前（使わないページの分も書いておく。sitePages・extraPages にないページは出ない） */
   nav: { home: string } & Record<SitePage, string>
-  /** 各ページの上の見出し（タイトルと、ひとこと説明） */
+  /** 各ページの上の見出しと、ひとこと説明 */
   pages: Record<SitePage, { title: string; lead: string }>
   ui: {
     menu: string
     skip: string
-    /** どのページにも出す予約ボタン */
+    /** どのページにも出す予約ボタン（ヘッダー・スマホの画面下） */
     reserveCta: string
+    /** 「くわしく見る」 */
     more: string
+    /** 客室ごとの予約ボタン（「このお部屋の空室を見る」） */
+    roomCta: string
+    call: string
   }
   home: {
+    /** 大きな写真に乗せる短い言葉（行ごと） */
     title: string[]
-    lead: string
-    introHeading: string
-    /** 各ページへの入口のカードの区切りの見出し */
-    cardsHeading: string
+    /** 宿の方からのごあいさつ（里山十帖の開業の言葉の位置）。heading の \n はスマホだけの改行。signature は空欄なら出さない */
+    message: { heading: string; body: string[]; signature: string }
+    /** トップの縦に並ぶカードの短い説明（ページごと。書いたページだけカードを出す。並びは sitePages・extraPages の順） */
+    cards: Partial<Record<SitePage, string>>
+    /** 宿の場所（地名の見出しと、主な行き先からの時間） */
+    location: { heading: string; rows: Item[] }
   }
-  /** トップページの WELCOME（宿のコンセプトと宿の物語を1つの区切りに）と、そのすぐ後の土地の魅力（LOCAL） */
-  about: {
-    /** WELCOME の最初の紹介文（開業年などの数字もここに入れる） */
-    concept: { body: string[] }
-    /**
-     * 宿の物語（WELCOME の紹介文の下に続ける）。年表ではなく、エピソードを短い文章で並べる。6種類すべてそろわなくてよい
-     * （分かっているものだけ書く。分からないエピソードは作らず、項目ごと書かない）。
-     * エピソードが1つもなければ、WELCOME は紹介文だけになる（HomePage.tsx）
-     */
-    story: {
-      episodes: { kind: StoryKind; label: string; title: string; body: string[] }[]
-    }
-    /** 土地の魅力：WELCOME のすぐ後の別の区切り（LOCAL） */
-    local: { heading: string; lead: string; items: { title: string; text: string }[] }
-  }
+  /** 宿の物語（里山十帖の「十の物語」の位置）。番号つきで、写真と左右交互に並べる。写真は StoryPage の storyPhotos の順 */
+  story: { chapters: { title: string; body: string[] }[] }
   rooms: {
     labels: { size: string; beds: string; capacity: string; view: string; facilities: string }
     /** {price} が、その部屋のプランの一番安い料金に置き換わる */
@@ -92,19 +97,29 @@ export interface Content {
     }[]
     amenities: { heading: string; items: string[] }
   }
+  /**
+   * 温泉・お風呂のページ（sitePages に 'onsen' を入れた宿だけ。ない宿は書かない）
+   * baths：浴場ごと（写真は前から bath1・bath2）。spring：泉質など。rules：入浴のきまり
+   * kicker：ページの上の英字の添え字（省くと ONSEN。温泉ではないお風呂の宿は BATH など）
+   */
+  onsen?: {
+    kicker?: string
+    baths: { name: string; hours: string; text: string }[]
+    spring: { heading: string; items: Item[]; note: string }
+    rules: { heading: string; items: string[] }
+  }
   cuisine: {
-    /** お料理のこだわり（ページの最初に出す。body が空なら出さない） */
-    craft: { heading: string; body: string[] }
+    /** 料理の約束（里山十帖の「料理十条」の位置）。公開情報で分かることだけを短い文で。空なら出さない */
+    promises: string[]
     /** time が空欄なら時間は表示しない */
     meals: { name: string; style: string; time: string; text: string }[]
     menu: { heading: string; note: string; items: string[] }
     allergy: { heading: string; text: string }
   }
+  /** 館内施設（共用の設備） */
   facilities: {
     /** hours が空欄なら時間は表示しない。写真があるのは前から順に（StayPages.tsx） */
     items: { name: string; hours: string; text: string }[]
-    /** 季節の楽しみ（note は季節など） */
-    activities: { heading: string; items: { name: string; text: string; note: string }[] }
   }
   plans: {
     note: string
@@ -129,8 +144,11 @@ export interface Content {
   guide: {
     info: { heading: string; items: Item[] }
     cancel: { heading: string; items: Item[]; note: string }
-    faq: { heading: string; items: { q: string; a: string }[] }
+    /** ご予約の前に知っておいていただきたいこと（トイレ・お風呂が共用など。正直に、短く）。空なら出さない */
+    before: { title: string; text: string }[]
   }
+  /** よくある質問（分類ごと。答えは開いたまま並べる） */
+  faq: { groups: { heading: string; items: { q: string; a: string }[] }[] }
   /** 電話・オンラインでの予約の案内（各ページの下） */
   reserve: {
     heading: string
@@ -141,9 +159,50 @@ export interface Content {
     online: string
     onlineNote: string
   }
+  /**
+   * 別案のトップの言葉（2026年12月16日〜。C案＝今のサイト（/）と見比べるため、同じ中身で A案（/a）・B案（/b）も出す）
+   * a：星のや型。短い言葉と写真、表で見せる。hero は写真に乗せる短い言葉（1行11字まで）、concept はひとことのコンセプト、points は土地・宿・食などの小見出し3つ
+   * b：アマン型。大きな写真と余白、短く静かな文（「佇む」「寛ぐ」など）。hero は写真に乗せる1行、intro は宿名の下の紹介（2〜3文）、closing は最後の締めの1〜2文
+   * どれも公開情報で確かめた事実だけで書く。誇張しない
+   */
+  variants: {
+    /**
+     * A案（星のや）の言葉（星のやの置き方：トップは「ひとこと＋1文」、特長3つは見出しだけ、客室は「ひとこと＋1文」と部屋ごとに1文、基本情報は短い値）
+     * points の body は A案のトップには出さない（星のやの特長は見出しだけ）。
+     * roomsCatch・roomsLead：客室の区切りのひとことと説明。roomText：部屋のカードの1文（部屋が1つの宿）。info：基本情報（項目と短い値）
+     * （省くと C案と同じ文を使う）
+     */
+    a: {
+      hero: string[]
+      concept: string
+      points: { title: string; body: string }[]
+      roomsCatch?: string
+      roomsLead?: string
+      roomText?: string
+      info?: { label: string; value: string }[]
+    }
+    /**
+     * B案（アマン）の言葉。roomText：客室の説明。articles：トップの記事（宿泊プラン・お食事・温泉／館内・過ごし方）の題と文
+     * （省くと C案と同じ文を使う）
+     */
+    b: {
+      hero: string
+      intro: string
+      closing: string
+      roomText?: string
+      /** 締めの見出しと、短い段落（アマンの「東京の中心に佇む、サンクチュアリ」と4つの段落の位置） */
+      closingTitle?: string
+      closingBody?: string[]
+      articles?: Partial<Record<'plans' | 'cuisine' | 'onsen' | 'facilities' | 'sightseeing', { title: string; text: string }>>
+    }
+    /** C案（里山十帖）のトップのカードのひとこと（里山十帖の短い一文の形）。省くと home.cards */
+    c?: { cards?: Partial<Record<SitePage | 'news', string>> }
+  }
   /** お知らせ（トップページの欄と、/news の一覧ページ） */
   news: {
     heading: string
+    /** ページの下の「日々の便り」の帯の説明 */
+    lead: string
     more: string
     empty: string
     back: string

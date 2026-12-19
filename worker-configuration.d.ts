@@ -3,7 +3,10 @@
 // Runtime types generated with workerd@1.20261102.1 2026-11-02
 interface __BaseEnv_Env {
 	DB: D1Database;
+	VISITS_DB: D1Database;
+	SEND_EMAIL: SendEmail;
 	ADMIN_PASSWORD: string;
+	DB_PREFIX: string;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {

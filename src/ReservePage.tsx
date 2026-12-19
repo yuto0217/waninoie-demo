@@ -14,6 +14,7 @@ import {
 } from './booking/client'
 import { pick } from './booking/content'
 import {
+  defaultRoomType,
   addDays,
   arrivalTimes,
   bookableRange,
@@ -34,7 +35,18 @@ type Step = 1 | 2 | 3
 const emptyGuest = { name: '', email: '', phone: '', arrival: '', message: '', website: '' }
 
 /** 予約ページ：①日程・プラン → ②お客様情報 → ③確認 → 完了 */
-export function ReservePage({ lang }: { lang: LangCode }) {
+/**
+ * frame：A案・B案の枠で包むとき（省くと C案の枠）。homePath：予約が済んだあとの「トップへ戻る」の行き先
+ */
+export function ReservePage({
+  lang,
+  frame,
+  homePath,
+}: {
+  lang: LangCode
+  frame?: (children: ReactNode) => ReactNode
+  homePath?: string
+}) {
   const t = contents[lang]
   const b = t.booking
   const locale = languages.find((l) => l.code === lang)!.htmlLang
@@ -81,7 +93,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
   const [error, setError] = useState('')
   const [done, setDone] = useState<BookingResult | null>(null)
 
-  const room = plan?.room ?? 'twin'
+  const room = plan?.room ?? defaultRoomType
   const roomRule = roomTypes[room]
   // 人数は、選んだプランの部屋の定員の範囲に収める
   const guests = Math.min(Math.max(guestsInput, roomRule.minGuests), roomRule.maxGuests)
@@ -208,8 +220,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
     </div>
   )
 
-  return (
-    <SiteFrame lang={lang} page="reserve" title={`${b.title}｜${t.innName}`} description={b.lead}>
+  const body = (
       <section id="booking-top" className="relative isolate scroll-mt-32 overflow-hidden px-5 py-14 md:py-20">
         <div className="mx-auto max-w-6xl">
           <Heading as="h1" kicker="RESERVATION" title={b.title} lead={b.lead} />
@@ -218,7 +229,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
           </p>
 
           {done ? (
-            <Done result={done} lang={lang} planName={planName} />
+            <Done result={done} lang={lang} planName={planName} homePath={homePath ?? pagePath(lang)} />
           ) : (
             <>
               <ol className="mx-auto mt-10 flex max-w-xl justify-between gap-2 text-xs md:text-sm">
@@ -469,11 +480,16 @@ export function ReservePage({ lang }: { lang: LangCode }) {
           )}
         </div>
       </section>
+  )
+  if (frame) return <>{frame(body)}</>
+  return (
+    <SiteFrame lang={lang} page="reserve" title={`${b.title}｜${t.innName}`} description={b.lead}>
+      {body}
     </SiteFrame>
   )
 }
 
-function Done({ result, lang, planName }: { result: BookingResult; lang: LangCode; planName: string }) {
+function Done({ result, lang, planName, homePath }: { result: BookingResult; lang: LangCode; planName: string; homePath: string }) {
   const t = contents[lang]
   const b = t.booking
   const locale = languages.find((l) => l.code === lang)!.htmlLang
@@ -498,7 +514,7 @@ function Done({ result, lang, planName }: { result: BookingResult; lang: LangCod
         <dd>{formatYen(result.totalPrice, locale)}</dd>
       </dl>
       <p className="mt-8 text-xs text-muted-foreground">{b.done.note}</p>
-      <Link to={pagePath(lang)} className={`${secondaryButton} mt-6 inline-flex`}>
+      <Link to={homePath} className={`${secondaryButton} mt-6 inline-flex`}>
         {b.done.backHome}
       </Link>
     </div>

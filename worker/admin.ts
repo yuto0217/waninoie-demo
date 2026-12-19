@@ -12,7 +12,7 @@ import { isDateString } from '../src/booking/rules.ts'
 import { handleContentAdmin } from './content.ts'
 import { json, sameOrigin } from './http.ts'
 
-const COOKIE = 'waninoie_admin'
+const COOKIE = 'inn_admin'
 const SESSION_HOURS = 12
 
 const encoder = new TextEncoder()

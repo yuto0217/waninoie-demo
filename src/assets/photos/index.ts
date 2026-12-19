@@ -1,41 +1,60 @@
 /**
- * 宿の写真。本物の写真が届くまでの見本として、AI（Figma の画像生成）で作ったイメージ写真を使っている（ふきのとうの見本で作ったものの流用。わにの家の料理・網走湖の写真はまだない）。
+ * 宿の写真。本物の写真が届くまでの見本として、写真ライブラリの AI で生成したイメージ写真を使っている。
  * 実在の宿の写真ではないので、本番公開前にすべて宿からいただいた写真に差し替える（WebP・横幅 1200〜1536px）
- * 写真を足すときは、ここに追加してから各ページで使う
+ * どの写真を入れたかは CLAUDE.md の「写真」
  */
-import breakfast from './breakfast.webp'
-import dining from './dining.webp'
-import driftice from './driftice.webp'
-import entrance from './entrance.webp'
+import exterior from './exterior.webp'
+import food from './food.webp'
 import hero from './hero.webp'
-import lawn from './lawn.webp'
-import pond from './pond.webp'
-import stars from './stars.webp'
-import triple from './triple.webp'
-import twin from './twin.webp'
-import vegetables from './vegetables.webp'
+import meal1 from './meal1.webp'
+import meal2 from './meal2.webp'
+import room1 from './room1.webp'
+import room2 from './room2.webp'
+import spot1 from './spot1.webp'
+import spot2 from './spot2.webp'
+import welcome from './welcome.webp'
 
-export const photos = {
-  /** 外観（木々に囲まれた木造りの建物） */
+type PhotoSet = {
+  hero: string
+  exterior: string
+  welcome: string
+  lounge: string
+  room1: string
+  room2: string
+  meal1: string
+  meal2: string
+  food: string
+  /** お食事のページの「お料理の例」の写真。省けば food。food が料理の写真でない宿は null にして写真を出さない */
+  dish?: string | null
+  spot1: string
+  spot2: string
+  bath1?: string
+  bath2?: string
+}
+
+export const photos: PhotoSet = {
+  /** トップの大きな写真・宿泊プランのページの上（木々に囲まれた木造りの建物） */
   hero,
-  /** 玄関（入口までのアプローチの草花） */
-  entrance,
-  /** ツインのお部屋 */
-  twin,
-  /** トリプルのお部屋 */
-  triple,
-  /** ダイニング */
-  dining,
-  /** 朝食（卵料理・サラダ・パン・コーヒー） */
-  breakfast,
-  /** 近郊の野菜の畑 */
-  vegetables,
-  /** 木々に囲まれた芝生の丘 */
-  lawn,
-  /** 紅葉の湖 */
-  pond,
-  /** 星空 */
-  stars,
-  /** オホーツク海の流氷（Figma の画像生成で作った、わにの家用のイメージ写真） */
-  driftice,
+  /** トップの WELCOME の1つ目・アクセス・ご利用案内のページの上（入口までの草花） */
+  exterior,
+  /** トップの WELCOME の2つ目・B案のトップ（ダイニング） */
+  welcome,
+  /** 館内施設のページの上（ダイニング） */
+  lounge: welcome,
+  /** 客室（ツイン） */
+  room1,
+  /** 客室（トリプル） */
+  room2,
+  /** お料理・WELCOME の3つ目（パスタのディナー） */
+  meal1,
+  /** お料理（朝食） */
+  meal2,
+  /** 土地の魅力（近郊の野菜） */
+  food,
+  /** お料理の例（パスタ） */
+  dish: meal1,
+  /** 周辺の景色（オホーツク海の流氷） */
+  spot1,
+  /** 周辺観光のページの上・A案のトップ（紅葉の湖） */
+  spot2,
 }
